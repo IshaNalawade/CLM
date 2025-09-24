@@ -1,0 +1,13 @@
+@startuml
+' State Diagram: Apply Result Aggregation
+[*] --> Collecting
+Collecting --> CollectedSome : first result added
+CollectedSome --> CollectedSome : more results
+CollectedSome --> NoChanges : none APPLIED or FAILED
+CollectedSome --> ChangesApplied : >=1 APPLIED
+CollectedSome --> Failed : >=1 FAILED
+NoChanges --> [*]
+ChangesApplied --> [*]
+Failed --> [*]
+@enduml
+

@@ -1,0 +1,16 @@
+@startuml
+' Alt: Rollback / Failure (apply failure path)
+participant CLI
+participant ApplyController as AC
+participant ApplyService as AS
+participant BuildFileUpdater as BFU
+CLI -> AC : POST /apply
+AC -> AS : apply()
+AS -> BFU : update(dependency)
+BFU --> AS : exception
+AS -> AS : record FAILED
+AS --> AC : results (FAILED)
+AC --> CLI : apply-results.json
+CLI -> CLI : manual follow-up required
+@enduml
+

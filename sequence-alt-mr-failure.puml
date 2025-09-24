@@ -1,0 +1,15 @@
+@startuml
+' Alt: Merge Request Failure
+participant CLI
+participant MergeRequestController as MRC
+participant MergeRequestService as MRS
+participant GitLab as GL
+CLI -> MRC : POST /mr
+MRC -> MRS : createMergeRequest()
+MRS -> GL : HTTP POST
+GL --> MRS : 5xx / timeout
+MRS --> MRC : exception
+MRC --> CLI : error response
+CLI -> CLI : log + continue
+@enduml
+

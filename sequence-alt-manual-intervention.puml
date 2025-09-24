@@ -1,0 +1,14 @@
+@startuml
+' Alt: Manual Intervention Required
+participant Planner
+participant AiAdvisoryService as AI
+entity PlanItem
+Planner -> AI : suggestAdditionalActions()
+AI --> Planner : fallback/extra
+Planner -> PlanItem : requiresManualIntervention=true
+note right of PlanItem
+Major + transitive -> manual
+Skipped by automation
+end note
+@enduml
+

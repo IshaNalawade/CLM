@@ -1,0 +1,13 @@
+@startuml
+' State Diagram: Plan Item Lifecycle
+[*] --> Generated
+Generated --> ManualPending : requiresManualIntervention
+Generated --> ReadyToApply : auto-safe
+ReadyToApply --> Applied : file updated
+ReadyToApply --> Skipped : no declaration/mismatch
+ManualPending --> Applied : manual fix & re-run
+ManualPending --> Skipped : ignored
+Applied --> [*]
+Skipped --> [*]
+@enduml
+

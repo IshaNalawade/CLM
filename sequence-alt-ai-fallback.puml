@@ -1,0 +1,9 @@
+@startuml
+' Alt: AI Fallback (no LLM client)
+participant Planner
+participant AiAdvisoryService as AI
+Planner -> AI : suggestAdditionalActions()
+AI -> AI : no external model
+AI --> Planner : deterministic fallback action
+@enduml
+

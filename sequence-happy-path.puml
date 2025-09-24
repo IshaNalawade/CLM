@@ -1,0 +1,44 @@
+@startuml
+' Happy Path Sequence
+actor Dev
+participant "GitLab CI" as CI
+participant "CLM Scan Job" as Scan
+participant "CLI Runner" as CLI
+participant PlanController as PC
+participant UpgradePlannerService as UPS
+participant AiAdvisoryService as AI
+participant ApplyController as AC
+participant ApplyService as AS
+participant BuildFileUpdater as BFU
+participant GitOpsService as GIT
+participant MergeRequestController as MRC
+participant MergeRequestService as MRS
+participant GitLab as GL
+Dev -> CI : push / schedule
+CI -> Scan : run scan
+Scan --> CI : clm-scan-report.json
+CI -> CLI : start resolver (MODE=cli)
+CLI -> PC : POST /plan
+PC -> UPS : planUpgrades()
+UPS -> AI : suggestAdditionalActions()
+AI --> UPS : action/fallback
+UPS --> PC : plans
+PC --> CLI : plan list
+CLI -> AC : POST /apply
+AC -> AS : apply()
+loop plans
+  AS -> BFU : update()
+  BFU --> AS : changed?
+end
+AS -> GIT : createBranchCommitAndReturn()
+GIT --> AS : branch
+AS --> AC : apply results
+AC --> CLI : results
+CLI -> MRC : POST /mr
+MRC -> MRS : createMergeRequest()
+MRS -> GL : REST create
+GL --> MRS : MR URL
+MRS --> MRC : link
+MRC --> CLI : MR link
+@enduml
+

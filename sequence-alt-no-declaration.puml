@@ -1,0 +1,9 @@
+@startuml
+' Alt: No Matching Declaration
+participant ApplyService as AS
+participant BuildFileUpdater as BFU
+AS -> BFU : update(dep missing)
+BFU --> AS : changed=false
+AS -> AS : record SKIPPED (No declaration)
+@enduml
+

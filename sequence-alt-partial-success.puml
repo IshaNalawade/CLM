@@ -1,0 +1,19 @@
+@startuml
+' Alt: Partial Success (some applied, some skipped)
+participant CLI
+participant ApplyController as AC
+participant ApplyService as AS
+participant BuildFileUpdater as BFU
+participant GitOpsService as GIT
+CLI -> AC : POST /apply (2+ plans)
+AC -> AS : apply()
+AS -> BFU : update(plan1)
+BFU --> AS : changed=true
+AS -> BFU : update(plan2)
+BFU --> AS : changed=false
+AS -> GIT : createBranchCommitAndReturn()
+GIT --> AS : branch name
+AS --> AC : results (APPLIED, SKIPPED)
+AC --> CLI : apply-results.json
+@enduml
+

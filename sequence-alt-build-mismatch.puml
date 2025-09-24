@@ -1,0 +1,9 @@
+@startuml
+' Alt: Build System Mismatch
+participant CLI
+participant ApplyService as AS
+CLI -> AS : apply(build=gradle, plan.build=npm)
+AS -> AS : detect mismatch
+AS --> CLI : SKIPPED (Different build system)
+@enduml
+
